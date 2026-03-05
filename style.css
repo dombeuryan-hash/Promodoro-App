@@ -1,0 +1,269 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background-color: lightsalmon; /* Main background */
+  color: white; /* All writing is now white */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.background-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8; /* Increased slightly to see it against salmon */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent -6px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridMove 30s linear infinite;
+}
+
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(40px, 40px);
+  }
+}
+
+.container {
+  text-align: center;
+  z-index: 2;
+  position: relative;
+  padding: 2rem;
+  width: 90%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.timer-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 5rem;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+  width: 300px;
+  height: 300px;
+}
+
+.progress-ring circle {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.453); /* White-ish background ring */
+  stroke-width: 8;
+  r: 145;
+  cx: 150;
+  cy: 150;
+}
+
+.progress-ring-progress {
+  stroke: rgb(205, 174, 174); /* Progress bar is solid white */
+  stroke-width: 8;
+  fill: transparent;
+  r: 145;
+  cx: 150;
+  cy: 150;
+  stroke-dasharray: 911;
+  stroke-dashoffset: 911;
+  transition: stroke-dashoffset 1s ease;
+  stroke-linecap: round;
+}
+.progress-ring-progress.work{
+    stroke: rgb(255, 255, 255); /* Progress bar is solid white */
+}
+.progress-ring-progress.break{
+    stroke: rgb(113, 92, 92); /* Progress bar is solid white */
+}
+
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.time {
+  font-size: 3rem;
+  font-weight: 100;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.session-type {
+  font-size: 1.2rem;
+  font-weight: 300;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: white;
+}
+
+.controls {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* BLURRED BUTTONS */
+.btn {
+  background: rgb(245, 243, 243); /* Semi-transparent white */
+  backdrop-filter: blur(15px); /* The Blur Effect */
+  -webkit-backdrop-filter: blur(15px); /* For Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: lightsalmon;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  overflow: hidden;
+    min-width: 110px;         /* keep a decent size */
+  text-align: center;       /* center text */
+  display: inline-flex;     /* better centering */
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;      /* prevent line breaks */
+  overflow: visible;
+  
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+  border-color: white;
+}
+.setting-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.setting-group {
+  display: flex;
+  flex-direction: column; /* Keeps the Label (e.g., "Work") above the controls */
+  align-items: center;
+  margin: 0 15px; /* Adds space between the Work, Break, and Long Break groups */
+}
+
+/* Ensure the main settings container is also a row */
+.settings {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.setting-label {
+  color: white;
+  opacity: 0.8;
+}
+
+.setting-btn {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid lightsalmon;
+  backdrop-filter: blur(15px);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+}
+.setting-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 2rem;
+}
+
+.stat-label {
+  color: white;
+  opacity: 0.7;
+}
+
+.notification {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid white;
+  transition: transform 0.3s ease;
+  transform: translateX(); /* Start off-screen to the right */
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+.notification.show {
+  transform: translateX(0);
+}
+@media (max-width: 768px) {
+  .progress-ring {
+    width: 250px;
+    height: 250px;
+  }
+  .progress-ring circle,
+  .progress-ring-progress {
+    r: 120;
+    cx: 125;
+    cy: 125;
+    stroke-dasharray: 754;
+    stroke-dashoffset: 754;
+  }
+  .timer {
+    font-size: 2.5rem;
+  }
+  .container {
+    padding: 1rem;
+  }
+  .settings,
+  .controls,
+  .stats {
+    gap: 1rem;
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  .pulsing {
+    animation: pulse 1s ease infinite;
+  }
+}
